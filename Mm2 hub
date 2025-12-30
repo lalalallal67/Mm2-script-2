@@ -1,0 +1,29 @@
+local spawner = script.Parent
+local ServerStorage = game:GetService("ServerStorage")
+
+local weaponName = "Cuchillo" -- nombre exacto del Tool
+local cooldown = 5
+local canGive = true
+
+spawner.Touched:Connect(function(hit)
+	local character = hit.Parent
+	local player = game.Players:GetPlayerFromCharacter(character)
+
+	if player and canGive then
+		local backpack = player:WaitForChild("Backpack")
+
+		-- Evita duplicados
+		if not backpack:FindFirstChild(weaponName)
+			and not character:FindFirstChild(weaponName) then
+			
+			local weapon = ServerStorage:FindFirstChild(weaponName)
+			if weapon then
+				canGive = false
+				weapon:Clone().Parent = backpack
+				task.wait(cooldown)
+				canGive = true
+			end
+		end
+	end
+end)# Mm2-script
+You could use script for mm2 keyless
